@@ -1,0 +1,19 @@
+<?php
+
+namespace {{namespace}};
+
+use LitePress\Http\Request;
+use LitePress\Http\Response;
+
+class {{name}}
+{
+    public function index(Request $request): Response
+    {
+        return Response::json(['message' => 'Hello from {{name}}']);
+    }
+
+    public function show(Request $request, int $id): Response
+    {
+        return Response::json(['id' => $id]);
+    }
+}

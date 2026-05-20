@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models;
+
+use LitePress\Database\Connection;
+
+class {{name}}
+{
+    protected Connection $db;
+    protected string $table = '{{table}}';
+
+    public function __construct(Connection $db)
+    {
+        $this->db = $db;
+    }
+
+    public function all(): array
+    {
+        return $this->db->fetchAll("SELECT * FROM {$this->table}");
+    }
+
+    public function find(int $id): mixed
+    {
+        return $this->db->fetch("SELECT * FROM {$this->table} WHERE id = ?", [$id]);
+    }
+
+    public function create(array $data): int
+    {
+        return $this->db->insert($this->table, $data);
+    }
+
+    public function update(int $id, array $data): int
+    {
+        return $this->db->update($this->table, $data, 'id = ?', [$id]);
+    }
+
+    public function delete(int $id): int
+    {
+        return $this->db->delete($this->table, 'id = ?', [$id]);
+    }
+}
